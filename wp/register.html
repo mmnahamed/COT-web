@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title></title><!--about-style.css-->
+    <link rel="stylesheet" href="css/style.css">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body id="top">
+
+<!------------------------ Header -------------------->
+
+    <section class="login-header">
+        <nav class="navbar-fixed-top">
+            <a href="index.php"><img src="img/BCOT.png"></a>
+            <div class="nav-links" id="navlinks">
+                <span class="glyphicon glyphicon-remove" onclick="hideMenu()"></span>
+                <ul>
+                    <li><a class="btn" href="register.php"><button class="btn-reg">Register</button></a></li>
+                    <li><a class="btn" href="login.php"><button class="btn-login">Login</button></a></li>
+                </ul>
+            </div>
+            <span class="glyphicon glyphicon-menu-hamburger" onclick="showMenu()"></span>
+        </nav>
+        <div class="heading">
+            <h1>Login</h1>
+        </div>
+    </section>
+
+
+<!-------------------Register Form--------------------------->
+
+<section class="reg-from">
+    <div class="reg-in-form">
+            <img src="img/reg-icon.png">
+            <div class="wrapper">
+                <h2><b>Register Form</b></h2>
+                <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+                    <div class="form-group">
+                            <input type="text" placeholder="Username" name="username" class="form-control <?php echo (!empty($username_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $username; ?>">
+                            <span class="invalid-feedback"><?php echo $username_err; ?></span>
+                        </div>    
+                        <div class="form-group">
+                            <input type="password" placeholder="Password" name="password" class="form-control <?php echo (!empty($password_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $password; ?>">
+                            <span class="invalid-feedback"><?php echo $password_err; ?></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" placeholder="Confirm Password " name="confirm_password" class="form-control <?php echo (!empty($confirm_password_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $confirm_password; ?>">
+                            <span class="invalid-feedback"><?php echo $confirm_password_err; ?></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="e-mail" name="email" class="form-control <?php echo (!empty($email_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $email; ?>">
+                            <span class="invalid-feedback"><?php echo $email_err; ?></span>
+                        </div>
+                        <div class="form-group">
+                            <button type="reset" class="btn btn-warning" value="Reset">Reset</button>
+                            <button type="submit" class="btn btn-success" value="Register">Register</button>  
+                        </div>
+                    <hr>
+                    <p>Already have an account? </p>
+                    <a href="login.php" class="reg"><button type="button" class="reg-btn">Login</button></a>
+                </form>
+            </div>
+        </div>
+    
+</section>
+<!--
+<section class="register-form">
+    <div class ="row">
+        <div class="col-md-7 register-right">
+            <div class="wrapper">
+                <h2><b>Registration From</b></h2><br>
+                <p>Please fill this form to create an account.</p>
+                <div class="register-form">
+                    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+                        <div class="form-group">
+                            <input type="text" placeholder="Username" name="username" class="form-control <?php echo (!empty($username_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $username; ?>">
+                            <span class="invalid-feedback"><?php echo $username_err; ?></span>
+                        </div>    
+                        <div class="form-group">
+                            <input type="password" placeholder="Password" name="password" class="form-control <?php echo (!empty($password_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $password; ?>">
+                            <span class="invalid-feedback"><?php echo $password_err; ?></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" placeholder="Confirm Password " name="confirm_password" class="form-control <?php echo (!empty($confirm_password_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $confirm_password; ?>">
+                            <span class="invalid-feedback"><?php echo $confirm_password_err; ?></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="e-mail" name="email" class="form-control <?php echo (!empty($email_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $email; ?>">
+                            <span class="invalid-feedback"><?php echo $email_err; ?></span>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary" value="Register">Register</button>
+                            <button type="reset" class="btn btn-secondary ml-2" value="Reset">Reset</button>
+                        </div>
+                        <br>
+                        <p>Already have an account? <a href="login.php">Login here</a>.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>   
+</section>-->
+
+
+<!------------------ Footer ----------------------------->
+
+<section class="footer">
+    <div class="row">
+        <div class="col-md-6">
+            <h3>About us<h3>
+            <p>Video provides a powerful way to help you prove your point. When you click Online Video, you can paste in the embed code for the video you want to add. You can also type a keyword to search online for the video that best fits your document.</p>
+        </div>
+        <div class="col-md-6">
+            <table class="table table-hover center">
+                <tr>
+                    <td>
+                        <span class="glyphicon glyphicon-home"></span>
+                    </td>
+                    <td>
+                        <span class="text">Address smaple text, Colombo 7, Sri Lanka.</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="glyphicon glyphicon-phone-alt"></span>
+                    </td>
+                    <td>
+                        <span class="text">011-222-4593</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="glyphicon glyphicon-envelope"></span>
+                    </td>
+                    <td>
+                        <span class="text">sampleemail@sample.com</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        
+                    </td>
+                    <td>
+
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    
+</section>
+
+
+<!---------------Javascript for toggle menu------------------>
+    <script>
+        var navlinks = document.getElementById("navlinks")
+
+        function showMenu(){
+            navlinks.style.right = "0";
+        }
+
+        function hideMenu(){
+            navlinks.style.right = "-200px";
+        }
+    </script>
+</body>
+</html>

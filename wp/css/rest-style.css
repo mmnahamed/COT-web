@@ -1,0 +1,111 @@
+body
+{
+	margin:0;
+	padding:0;
+	font-family: sans-serif;
+	background-image: url(background.jpg);
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: center;
+	font: 14px sans-serif;
+}
+.wrapper
+{ 
+	width: 350px; 
+	padding: 20px;
+	box-shadow: 0 0 3px 0 rgba(0,0,0,0.3);
+	background: #fff;
+	padding: 15px;
+	margin:8% auto 0;
+	text-align:center;
+	border-radius: 20px; 
+}
+.wrapper h2
+{
+	color:#1c8adb;
+	margin:30px;
+	padding-right: 20px;
+	font-style: bold;
+}
+.input-box
+{
+	border-radius: 20px;
+	padding:30px;
+	margin: 10px 0 0 0;
+	width:90%;
+	border:1px solid #999;
+	outline:none;
+	align-items: center;
+}
+.form-control
+{
+	border-radius: 20px;
+	padding:20px;
+	margin: 20px 0 20px 15px;
+	width:90%;
+	border:1px solid #999;
+	outline:none;
+	align-items: center;
+}
+a
+{
+	text-decoration: none;
+}
+img
+{
+	width:70px;
+	margin-top: -50px;
+}
+hr
+{
+	margin top:30px;
+	width:100%;
+}
+.new-user
+{
+	background:#fff;
+	width:200px;
+	margin:-19px auto 20px;
+}
+p
+{
+	padding-left:-50px
+	align-items:right;
+}
+
+
+/*----------------------------navbar---------------------------------------*/
+
+#myNavbar li a
+{
+  color: #fff;
+  font-family: sans-serif;
+  font-size: 19px;
+  padding: 20px;
+  margin-right: 18px;
+  transition: 0.3s ease;
+}
+#myNavbar li a:hover
+{
+  color: #fcba03;
+}
+#myNavbar li a:active
+{
+  font-weight: bold;
+  color:#ff7300;
+}
+.navbar 
+{
+  position: fixed;
+  width: 100%; 
+}
+.navbar-brand img
+{
+  height: 120px;
+  width: 100px;
+  padding: 5px;
+  margin-top: -20px;
+  margin-left: 10px;
+  background-color: #222222;
+  border-radius: 200px;
+}

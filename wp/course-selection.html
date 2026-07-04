@@ -1,0 +1,249 @@
+<?php
+
+session_start();
+ 
+if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
+    header("location: login.php");
+    exit;
+}
+
+require_once "config.php";
+
+
+if (isset($_POST['search'])){
+	$input_section = $_POST['section'];
+	$sql_course = "SELECT * FROM course WHERE c_section='$input_section'";
+	echo $_POST['section'] ;
+	$result = $mysqli->query($sql_course);
+
+
+	if (mysqli_num_rows($result) > 0) {
+	  while($row = mysqli_fetch_array($result)) {
+?>
+ 
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title></title><!--about-style.css-->
+	<link rel="stylesheet" href="css/style.css">
+	<link href="css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body id="top">
+
+<!------------------------ Header -------------------->
+
+	<section class="sub-header">
+		<nav class="navbar-fixed-top">
+			<a href="index.html"><img src="img/BCOT.png"></a>
+			<div class="nav-links" id="navlinks">
+				<span class="glyphicon glyphicon-remove" onclick="hideMenu()"></span>
+				<ul>
+					<li><a href="welcome.php">Home</a></li>
+					<li><a href="#">About</a></li>
+					<li><a href="#">Courses</a></li>
+					<li><a href="#">Contact</a></li>
+					<li><a class="btn" href="course-selection.php"><button class="btn-reg">Apply Now</button></a></li>
+					<li><a class="btn" href="reset-password.php"><button class="btn-reg">Reset Password</button></a></li>
+              		<li><a class="btn" href="logout.php"><button class="btn-login">Logout</button></a></li>
+					<li id="user"><a class="user-log">Username: <?php echo htmlspecialchars($_SESSION["username"]); ?></a></li>
+				</ul>
+			</div>
+			<span class="glyphicon glyphicon-menu-hamburger" onclick="showMenu()"></span>
+		</nav>
+		<div class="heading">
+			<h1>Course Selection</h1>
+		</div>
+	</section>
+
+<!-------------- Course selection --------------------------->
+
+<section class="course-select">
+	<div class="container">
+		<br>
+	 	<h4><b>Select the course that you want to apply.</b></h4> 
+	 	<br>
+	 	<div class="row">
+		 	<form class="form-inline" action="" method="POST">
+		 		<div class="col-md-4">
+			 		<table class="table-form">
+			 			<tr>
+			 				<td>
+			 					<label>Select : </label>
+			 				</td>
+			 				<td>
+			 					<label class="radio-inline">
+			 						<input type="radio" name="section" value="cert">  Certificate
+			 					</label><br>
+			 					<label class="radio-inline">
+			 						<input type="radio" name="section" value="dip"> Diploma
+			 					</label><br>
+			 					<label class="radio-inline">
+			 						<input type="radio" name="section" value="ad_dip">  Advanced Diploma
+			 					</label><br>
+			 					<label class="radio-inline">
+			 						<input type="radio" name="section" value="voc"> Vocational
+			 					</label> 
+			 				</td>
+			 			</tr>
+			 			<tr>
+			 				<td>
+			 					<button name="reset" type="button" class="btn btn-danger">Reset</button>
+			 				</td>
+			 				<td>
+			 					<button name="search" type="button" class="btn btn-warning">Search</button>
+			 				</td>
+			 			</tr>
+			 		</table>
+		 		</div>
+		 		<div class="col-md-8">
+				 	<table class="table table-responsive">
+				    	<thead>
+					      <tr>
+					      	<th>Course ID</th>
+					        <th>Course Name</th>
+					        <th>Duration (Months)</th>
+					        <th>Level</th>
+					      </tr>
+					    </thead>
+					    <tbody>
+					    <?php 
+					       echo '<tr>
+					      	<td>'.$row["c_id"].'</td>
+					        <td>'.$row["c_name"].'</td>
+					        <td>'.$row["c_duration"].'</td>
+					        <td>'.$row["c_level"].'</td>
+					      	</tr>'; 
+					    ?>
+				    	</tbody>
+					</table>
+				</div>
+			</form>
+		</div>
+	</div>
+	
+</section>
+
+
+<!------------------ Apply ----------------------------->
+
+<section class="course-apply">
+	<h1>Apply for Course</h1>
+	<div class="apply-form">
+		<div class="row">
+			<div class="col-md-8 col-apply">
+				<form>
+					<div class="form-group">
+						<label class="username-label">Username: </label>
+					</div>
+					<br>
+					<div class="form-group">
+						<label for="name">Full Name:</label>
+						<input type="text" class="form-control" id="name">
+					</div>
+					<div class="form-group">
+						<label for="nic">NIC No:</label>
+						<input type="text" class="form-control" id="nic" style="width: 50%;">
+					</div>
+					<div class="form-group">
+						<label for="name">Address:</label>
+						<textarea class="form-control" id="address" rows="3"></textarea>
+					</div>
+					<div class="form-group">
+						<label for="name">e-mail:</label>
+						<input type="email" class="form-control" id="email">
+					</div>
+					<div class="form-group">
+						<label for="course">Select Corse ID:<p>Select the course from above section section.</p></label>
+						<select class="form-control" id="course" name="course" style="width: 70%;">
+							<option selected disabled hidden>----Select-----</option>
+							<option value="c01">C01</option>
+							<option value="c02">C02</option>
+							<option value="c03">C03</option>
+							<option value="c04">C04</option>
+						</select>
+					</div>
+					<button type="submit" class="btn btn-success" style="float: right;">Apply</button>
+				</form>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+
+<!------------------ Footer ----------------------------->
+
+<section class="footer">
+	<div class="row">
+		<div class="col-md-6">
+			<h3>About us<h3>
+			<p>Video provides a powerful way to help you prove your point. When you click Online Video, you can paste in the embed code for the video you want to add. You can also type a keyword to search online for the video that best fits your document.</p>
+		</div>
+		<div class="col-md-6">
+			<table class="table table-hover center">
+				<tr>
+					<td>
+						<span class="glyphicon glyphicon-home"></span>
+					</td>
+					<td>
+						<span class="text">Address smaple text, Colombo 7, Sri Lanka.</span>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<span class="glyphicon glyphicon-phone-alt"></span>
+					</td>
+					<td>
+						<span class="text">011-222-4593</span>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<span class="glyphicon glyphicon-envelope"></span>
+					</td>
+					<td>
+						<span class="text">sampleemail@sample.com</span>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						
+					</td>
+					<td>
+
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+</section>
+
+
+<!---------------Javascript for toggle menu------------------>
+	<script>
+		var navlinks = document.getElementById("navlinks")
+
+		function showMenu(){
+			navlinks.style.right = "0";
+		}
+
+		function hideMenu(){
+			navlinks.style.right = "-200px";
+		}
+	</script>
+</body>
+</html>
+<?php
+
+		}
+	}
+	}
+?>
